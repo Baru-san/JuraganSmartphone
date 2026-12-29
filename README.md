@@ -1,30 +1,82 @@
-# JuraganSmartphone
-Projek mengenai pembelian barang elektronik yang dilakukan secara online.
+# JuraganSmartphone — Java Desktop Smartphone Store
 
-# Anggota Kelompok
+A group project for an Object-Oriented Programming course: a Java Swing desktop application
+that simulates an online smartphone shop, from account registration through product browsing,
+cart management, and checkout.
 
-		     1. Akbarul Ihsan         (2108107010044) (Ketua)
-		     2. Ridho Ferdiansyah     (2108107010039)
-		     3. Fanul Nastia          (2108107010029)  
-		     4. Arrijalul Khairi      (2108107010037)
-		     5. Rahmi Susanti         (2008107010092)
+## Features
 
+- Account registration and login stored in local text files.
+- Product catalogue with 20 smartphones, images, brands, ratings, and prices.
+- Product preview screen with detailed information.
+- Shopping cart with totals and item removal.
+- Checkout flow with password confirmation and purchase recording.
+- Pop-up dialogs for confirmations and feedback.
 
-# Penjelasan Projek
-Pada projek ini kami membuat projek tentang pembelian barang elektronik secara online berbasis Java GUI. Program kami memiliki beberapa tampilan, yang terdiri dari register, login, buat akun, home, preview smartphone, daftar belanja, pembayaran, dan yang terakhir adalah pop up. 
+## Tech stack
 
-1. Page Login. User diminta untuk menginput email dan username, jika tidak memiliki akun akan masuk ke menu register.
-2. Page registrasi. User akan membuat akun.
-3. Page Home untuk menampilkan semua produk yang dijual.
-4. Page PreviewSmartphone akan menampilakn nama, merek, rating, dan harga dari produk.
-5. Page DaftarBelanja untuk menampilkan semua produk yang telah ditambahkan yang kemudian akan dibayar sesuai dengan harga produk.
-6. Page pembayaran. Sebelum pembayaran di finalisasi akan user akan diminta untuk memasukkan password.
-7. Page popup. Prompt yang akan memberikan informasi tambahan.
+- Java 11
+- Java Swing and NetBeans GUI Builder
+- Maven build configuration
+- Text-file persistence under `src/main/java/Databases/`
+- `KGradientPanel` and `AbsoluteLayout` runtime libraries
 
-# Link Presentasi YouTube
-https://youtu.be/t1P37zDe_9o
+## Team
 
-# Cara Run Program
-	1. clone repository
-		
-		https://github.com/Baru-san/JuraganSmartphone.git
+1. Akbarul Ihsan (2108107010044) — team lead
+2. Ridho Ferdiansyah (2108107010039)
+3. Fanul Nastia (2108107010029)
+4. Arrijalul Khairi (2108107010037)
+5. Rahmi Susanti (2008107010092)
+
+Project presentation: <https://youtu.be/t1P37zDe_9o>
+
+## Run
+
+Requirements: JDK 11 or newer and a graphical desktop session.
+
+From this repository root, enter the nested project directory and start the app with the
+compiled runtime libraries on the classpath:
+
+```bash
+cd JurganSmartphone
+java -cp "JurganSmartphone-1.0-SNAPSHOT.jar:target/AbsoluteLayout-RELEASE150.jar:target/KGradientPanel1-SNAPSHOT.jar" main.Main
+```
+
+On Windows, use `;` instead of `:` between classpath entries. The app uses relative data
+paths such as `src/main/java/Databases/Data_Andro.txt`, so it must be started from the
+`JurganSmartphone/` directory.
+
+The repository ships compiled classes and runtime dependencies, so no build step is needed
+to try the demo. The source is a NetBeans/Maven project; open the `JurganSmartphone` folder
+in NetBeans if you want to modify and rebuild it.
+
+## How the flow works
+
+1. **Login / Register** — create an account or log in with an existing one.
+2. **Home** — browse the product catalogue and open a product preview.
+3. **PreviewSmartphone** — view the product's name, brand, rating, and price, and add it to
+   the cart.
+4. **DaftarBelanja** — review cart contents, totals, and proceed to payment.
+5. **Pembayaran** — confirm the purchase; a purchase record is appended to
+   `RecordPembelian.txt`.
+
+## Project layout
+
+```text
+JurganSmartphone/
+  src/main/java/
+    main/Main.java          application entry point
+    GUI/                    Login, Register, Home, Preview, Cart, Payment, PopUp
+    Classes/                domain models (Smartphone, Pembeli, Registrasi, etc.)
+    Databases/              text data files, product images, fonts, database helper
+  target/                   compiled classes and bundled runtime libraries
+  JurganSmartphone-1.0-SNAPSHOT.jar
+```
+
+## Notes and limitations
+
+- This is a teaching project: user records and passwords are stored as plain text in local
+  files, not in a database or credential store. Do not use it for real accounts or payments.
+- Product data and purchase records are local files, so the app is single-user and does not
+  sync between machines.
